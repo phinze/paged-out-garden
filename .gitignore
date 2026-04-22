@@ -1,0 +1,11 @@
+# Nix / direnv
+.direnv/
+result
+
+# Typst output
+*.pdf
+!reference/*.pdf
+
+# Scratch
+tmp/
+.local/
