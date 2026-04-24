@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+# Dev server: serves article.pdf with no-cache headers and an
+# auto-reloading wrapper page that polls for file changes.
+import os
+import sys
+from http.server import HTTPServer, BaseHTTPRequestHandler
+
+PDF_PATH = "article.pdf"
+
+INDEX_HTML = """<!doctype html>
+<html><head><title>article preview</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #222; }
+  iframe { width: 100%; height: 100%; border: 0; }
+</style>
+</head><body>
+<iframe id="pdf" src="/article.pdf"></iframe>
+<script>
+let last = null;
+async function poll() {
+  try {
+    const r = await fetch("/mtime", { cache: "no-store" });
+    const m = await r.text();
+    if (last === null) { last = m; }
+    else if (m !== last) {
+      last = m;
+      document.getElementById("pdf").src = "/article.pdf?v=" + m;
+    }
+  } catch (e) {}
+}
+setInterval(poll, 750);
+poll();
+</script>
+</body></html>
+"""
+
+
+class Handler(BaseHTTPRequestHandler):
+    def _send(self, status, body, content_type):
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.send_header("Cache-Control", "no-store, must-revalidate")
+        self.send_header("Pragma", "no-cache")
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_GET(self):
+        if self.path in ("/", "/index.html"):
+            return self._send(200, INDEX_HTML.encode(), "text/html; charset=utf-8")
+        if self.path == "/mtime":
+            try:
+                m = str(os.path.getmtime(PDF_PATH))
+            except FileNotFoundError:
+                m = "0"
+            return self._send(200, m.encode(), "text/plain")
+        if self.path.startswith("/article.pdf"):
+            try:
+                with open(PDF_PATH, "rb") as f:
+                    data = f.read()
+            except FileNotFoundError:
+                self.send_error(404)
+                return
+            return self._send(200, data, "application/pdf")
+        self.send_error(404)
+
+    def log_message(self, fmt, *args):
+        pass  # quiet
+
+
+if __name__ == "__main__":
+    port = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
+    print(f"serving on http://0.0.0.0:{port}/", flush=True)
+    HTTPServer(("0.0.0.0", port), Handler).serve_forever()

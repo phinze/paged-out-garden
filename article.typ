@@ -48,18 +48,70 @@
   #text(size: 32pt, weight: "bold", tracking: 0.04em)[GARDEN SERVER]
 ]
 
-#v(0.5em)
+#v(0.3em)
 
 #align(center)[
   #set par(first-line-indent: 0pt)
   #text(size: 9pt, style: "italic")[by Paul Hinze]
 ]
 
-#v(1em)
+#v(1.2em)
 
-// Placeholder body — prose draft lands here.
-#lorem(180)
+#show: columns.with(2, gutter: 6mm)
 
-#lorem(140)
+Any piece of software you make for yourself starts the same way, as a
+friction point you want to smooth or a "huh, wouldn't it be cool if."
+Between that seed and a thing that's alive, a lot pushes back: the
+motivation to start, the patience to keep going, the resilience to
+debug all the weird ways you didn't expect it to break. Those get a
+lot of attention. But something else pushes back too, quieter, that I
+think is underestimated: where will the thing live when it's done?
 
-#lorem(120)
+I've noticed something powerful happens when you solve that question
+first. When the place already exists, when you know where the thing
+is going to run before you even start, your brain gets room to
+stretch. Once you've set up the first plot, the second is almost
+free: another subdomain, another process, another half-formed idea
+that suddenly has somewhere to go. This is when you start catching a
+groove. Hannah Ilea calls this tiny stuff houseplant programming,
+small living things on the windowsill of your own life.
+
+Having a place is good, but where? The internet has a landlord problem.
+A few big ones own the space where everything happens, and they change
+the rules when it suits them. It's tough to find a place for a basement
+show.
+
+Here's the good news. The ingredients are almost comically simple.
+A domain, once registered, points anywhere and holds unlimited
+subdomains. A Linux box, once rented, runs many processes and can live
+anywhere in the world. The internet still knows how to connect users to
+your software. The radical magic at the core of the web is down there,
+under the landlord layer, waiting for anyone who wants to use it. Your
+plot is portable.
+
+So I rented a server from Hetzner, running in Helsinki. Having my
+server in Finland means dealing with a little more latency from here
+in Chicago, but for the trouble I get a great price (four euros a
+month) and much stronger privacy laws. I named it #emph[selkie], after
+the shape-shifting seal from Scottish folklore: a small creature
+bobbing along on the open sea. You're talking to him when you read my
+writing now.
+
+That's what I've started calling these: gardens. A patch of ground you
+can point at. One small box you named, somewhere you trust enough,
+already running, already easy to deploy to. A place where the small
+things you make can go to live: a morning briefing, a link shortener
+with puns, an office phone that answers when you call, a page that
+answers a question nobody else will. None of it is enterprise, none of
+it will scale, and all of it is alive because it has somewhere to live.
+
+Not every garden is a backyard. Last week I rented another four-euro
+box and registered friendconf.club. We call ourselves FriendConf:
+a handful of us who take turns giving each other talks. I stood up
+a scheduler for the next round, then opened the gate. Using Miren
+(the deploy tool I help build), any of us can claim a subdomain and
+plant what we want. Selkie is my backyard garden. Friendconf is our
+community plot. I'm excited to see what grows.
+
+Your software wants a place to live. Rent a little box, claim a name,
+plant something. Tend it when you think of it. Let's grow some software.

@@ -16,6 +16,7 @@
           buildInputs = with pkgs; [
             typst
             tinymist
+            imagemagick
           ];
         };
       }
