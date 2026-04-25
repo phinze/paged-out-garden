@@ -59,68 +59,56 @@
 
 #show: columns.with(2, gutter: 6mm)
 
-Any piece of software you make for yourself starts the same way, as a
-friction point you want to smooth or a "huh, wouldn't it be cool if."
-Between that seed and a thing that's alive, a lot pushes back: the
-motivation to start, the patience to keep going, the resilience to
-debug all the weird ways you didn't expect it to break. Those get a
-lot of attention. But something else pushes back too, quieter, that I
-think is underestimated: where will the thing live when it's done?
+Any piece of software you make for yourself starts the same way, as a friction point you want to smooth or a "huh, wouldn't it be cool if."
+Between that seed and a thing that's alive, a lot pushes back: the motivation to start, the patience to keep going, the resilience to debug all the weird ways you didn't expect it to break.
+Those get a lot of attention.
+But something else pushes back too, quieter, that I think is underestimated: where will the thing live when it's done?
 
-A lot of software is happy on your laptop and never needs to leave
-it. But other ideas only come alive when something else can reach
-them: your phone at lunch, a friend hitting a link, anything that
-isn't you at your desk. Those are the ones that need a place.
+A lot of software is happy on your laptop and never needs to leave it.
+But other ideas only come alive when something else can reach them: your phone at lunch, a friend hitting a link, anything that isn't you at your desk.
+Those are the ones that need a place.
 
-I've noticed something powerful happens when you've answered the
-#emph[where] before you start. When you know where the thing is going
-to run, your brain gets room to stretch. I've taken to calling these
-garden servers, inspired by Hannah Ilea's lovely "houseplant
-programming" article about writing and tending software for yourself.
-I think the concept extends nicely: same instinct to plant and tend,
-with room for more than one thing, reachable by someone who isn't
-you. Once you've set up the first plot, the second is almost
-free: another subdomain, another process, another half-formed idea
-that suddenly has somewhere to go. This is when you start catching a
-groove.
+I've noticed something powerful happens when you've answered the #emph[where] before you start.
+When you know where the thing is going to run, your brain gets room to stretch.
+I've taken to calling these garden servers, inspired by Hannah Ilea's lovely "houseplant programming" article about writing and tending software for yourself.
+I think the concept extends nicely: same instinct to plant and tend, with room for more than one thing, reachable by someone who isn't you.
+Once you've set up the first plot, the second is almost free: another subdomain, another process, another half-formed idea that suddenly has somewhere to go.
+This is when you start catching a groove.
 
-You'll need a plot, though. Catch is, the internet has a landlord
-problem. A few big ones own the space where everything happens, and
-they change the rules when it suits them. It's tough to find a place
-for a basement show.
+You'll need a plot, though.
+Catch is, the internet has a landlord problem.
+A few big ones own the space where everything happens, and they change the rules when it suits them.
+It's tough to find a place for a basement show.
 
-Here's the good news. The ingredients are almost embarrassingly
-portable. A domain, once registered, points anywhere and holds
-unlimited subdomains. A Linux box, plugged in and online, runs as
-many processes as you give it room for. Point one at the other, and
-anyone with a browser can find what you put there. The radical magic
-at the core of the web is down there, under the landlord layer,
-waiting for anyone who wants to use it. Your plot is portable.
+Here's the good news.
+The ingredients are almost embarrassingly portable.
+A domain, once registered, points anywhere and holds unlimited subdomains.
+A Linux box, plugged in and online, runs as many processes as you give it room for.
+Point one at the other, and anyone with a browser can find what you put there.
+The radical magic at the core of the web is down there, under the landlord layer, waiting for anyone who wants to use it.
+Your plot is portable.
 
-A garden is a patch of ground you can point at. One small box you
-named, somewhere you trust enough, already running, already easy to
-deploy to. A place where the small things you make can go to live: a
-morning briefing, a link shortener with puns, an office phone that
-answers when you call, a page that answers a question nobody else
-will. None of it is enterprise, none of it will scale, and all of it
-is alive because it has somewhere to live.
+A garden is a patch of ground you can point at.
+One small box you named, somewhere you trust enough, already running, already easy to deploy to.
+A place where the small things you make can go to live: a morning briefing, a link shortener with puns, an office phone that answers when you call, a page that answers a question nobody else will.
+None of it is enterprise, none of it will scale, and all of it is alive because it has somewhere to live.
 
-I had a garden server for years before I had a name for it. A small
-box in my basement, on my tailnet, running Nomad with a handful of
-personal apps. Recently I struck out onto the open internet with a
-four-euro Hetzner VM, partially because I wanted to dogfood Miren,
-the deployment system I work on, but mostly because I wanted to host
-my own blog instead of relying on the free-but-faceless landlord
-that is GitHub Pages. I named it #emph[selkie], after the shape-shifting seal from Scottish
-folklore: a small creature bobbing along on the open sea. You're
-talking to him when you're reading my blog.
+I had a garden server for years before I had a name for it.
+A small box in my basement, on my tailnet, running Nomad with a handful of personal apps.
+Recently I struck out onto the open internet with a four-euro Hetzner VM, partially because I wanted to dogfood Miren, the deployment system I work on, but mostly because I wanted to host my own blog instead of relying on the free-but-faceless landlord that is GitHub Pages.
+I named it #emph[selkie], after the shape-shifting seal from Scottish folklore: a small creature bobbing along on the open sea.
+You're talking to him when you're reading my blog.
 
-Not every garden is a backyard. Selkie went well enough that last
-week I rented another four-euro box and registered friendconf.club.
-We call ourselves FriendConf:
-a handful of us who take turns giving each other talks. I stood up
-a scheduler for the next round, then opened the gate. Using Miren, any of us can claim a subdomain and plant what we want. Selkie is my backyard garden. Friendconf is our
-community plot. I'm excited to see what grows.
+Not every garden is a backyard.
+Selkie went well enough that last week I rented another four-euro box and registered friendconf.club.
+We call ourselves FriendConf: a handful of us who take turns giving each other talks.
+I stood up a scheduler for the next round, then opened the gate.
+Using Miren, any of us can claim a subdomain and plant what we want.
+Selkie is my backyard garden.
+Friendconf is our community plot.
+I'm excited to see what grows.
 
-Your software wants a place to live. Rent a little box, claim a name,
-plant something. Tend it when you think of it. Let's grow some software.
+Your software wants a place to live.
+Rent a little box, claim a name, plant something.
+Tend it when you think of it.
+Let's grow some software.
