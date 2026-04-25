@@ -42,7 +42,7 @@
 
 #align(center)[
   #set par(first-line-indent: 0pt)
-  #text(size: 16pt)[everybody needs a]
+  #text(size: 16pt)[go set up a]
   #v(-0.2em)
   // TODO: swap for drawn(..) once drawings/title.png exists
   #text(size: 32pt, weight: "bold", tracking: 0.04em)[GARDEN SERVER]
@@ -67,39 +67,49 @@ debug all the weird ways you didn't expect it to break. Those get a
 lot of attention. But something else pushes back too, quieter, that I
 think is underestimated: where will the thing live when it's done?
 
-I've noticed something powerful happens when you solve that question
-first. When the place already exists, when you know where the thing
-is going to run before you even start, your brain gets room to
-stretch. Once you've set up the first plot, the second is almost
+A lot of software is happy on your laptop and never needs to leave
+it. But other ideas only come alive when something else can reach
+them: your phone at lunch, a friend hitting a link, anything that
+isn't you at your desk. Those are the ones that need a place.
+
+I've noticed something powerful happens when you've answered the
+#emph[where] before you start. When you know where the thing is going
+to run, your brain gets room to stretch. I've taken to calling these
+garden servers, inspired by Hannah Ilea's lovely "houseplant
+programming" article about writing and tending software for yourself.
+I think the concept extends nicely: same instinct to plant and tend,
+with room for more than one thing, reachable by someone who isn't
+you. Once you've set up the first plot, the second is almost
 free: another subdomain, another process, another half-formed idea
 that suddenly has somewhere to go. This is when you start catching a
-groove. Hannah Ilea calls this tiny stuff houseplant programming,
-small living things on the windowsill of your own life.
+groove.
 
-Having a place is good, but where? The internet has a landlord problem.
-A few big ones own the space where everything happens, and they change
-the rules when it suits them. It's tough to find a place for a basement
-show.
+You'll need a plot, though. Catch is, the internet has a landlord
+problem. A few big ones own the space where everything happens, and
+they change the rules when it suits them. It's tough to find a place
+for a basement show.
 
-Here's the good news. The ingredients are almost comically simple.
-A domain, once registered, points anywhere and holds unlimited
-subdomains. A Linux box, once rented, runs many processes and can live
-anywhere in the world. The internet still knows how to connect users to
-your software. The radical magic at the core of the web is down there,
-under the landlord layer, waiting for anyone who wants to use it. Your
-plot is portable.
+Here's the good news. The ingredients are almost embarrassingly
+portable. A domain, once registered, points anywhere and holds
+unlimited subdomains. A Linux box, plugged in and online, runs as
+many processes as you give it room for. Point one at the other, and
+anyone with a browser can find what you put there. The radical magic
+at the core of the web is down there, under the landlord layer,
+waiting for anyone who wants to use it. Your plot is portable.
 
-So I rented a server from Hetzner, running in Helsinki. Having my
-server in Finland means dealing with a little more latency from here
-in Chicago, but for the trouble I get a great price (four euros a
-month) and much stronger privacy laws. I named it #emph[selkie], after
-the shape-shifting seal from Scottish folklore: a small creature
-bobbing along on the open sea. You're talking to him when you read my
-writing now.
+These days I rent a server from Hetzner, running in Helsinki. For
+years before that I ran a small box in my basement, reachable only
+through Tailscale: cheaper, more private, just less open to friends.
+Both modes are real gardens. Having my server in Finland means
+dealing with a little more latency from here in Chicago, but for the
+trouble I get a great price (four euros a month) and much stronger
+privacy laws. I named it #emph[selkie], after the shape-shifting seal
+from Scottish folklore: a small creature bobbing along on the open
+sea. You're talking to him when you read my writing now.
 
-That's what I've started calling these: gardens. A patch of ground you
-can point at. One small box you named, somewhere you trust enough,
-already running, already easy to deploy to. A place where the small
+A garden, then, is a patch of ground you can point at. One small box
+you named, somewhere you trust enough, already running, already easy
+to deploy to. A place where the small
 things you make can go to live: a morning briefing, a link shortener
 with puns, an office phone that answers when you call, a page that
 answers a question nobody else will. None of it is enterprise, none of
