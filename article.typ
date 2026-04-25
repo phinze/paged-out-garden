@@ -97,30 +97,29 @@ anyone with a browser can find what you put there. The radical magic
 at the core of the web is down there, under the landlord layer,
 waiting for anyone who wants to use it. Your plot is portable.
 
-These days I rent a server from Hetzner, running in Helsinki. For
-years before that I ran a small box in my basement, reachable only
-through Tailscale: cheaper, more private, just less open to friends.
-Both modes are real gardens. Having my server in Finland means
-dealing with a little more latency from here in Chicago, but for the
-trouble I get a great price (four euros a month) and much stronger
-privacy laws. I named it #emph[selkie], after the shape-shifting seal
-from Scottish folklore: a small creature bobbing along on the open
-sea. You're talking to him when you read my writing now.
+A garden is a patch of ground you can point at. One small box you
+named, somewhere you trust enough, already running, already easy to
+deploy to. A place where the small things you make can go to live: a
+morning briefing, a link shortener with puns, an office phone that
+answers when you call, a page that answers a question nobody else
+will. None of it is enterprise, none of it will scale, and all of it
+is alive because it has somewhere to live.
 
-A garden, then, is a patch of ground you can point at. One small box
-you named, somewhere you trust enough, already running, already easy
-to deploy to. A place where the small
-things you make can go to live: a morning briefing, a link shortener
-with puns, an office phone that answers when you call, a page that
-answers a question nobody else will. None of it is enterprise, none of
-it will scale, and all of it is alive because it has somewhere to live.
+I had a garden server for years before I had a name for it. A small
+box in my basement, on my tailnet, running Nomad with a handful of
+personal apps. Recently I struck out onto the open internet with a
+four-euro Hetzner VM, partially because I wanted to dogfood Miren,
+the deployment system I work on, but mostly because I wanted to host
+my own blog instead of relying on the free-but-faceless landlord
+that is GitHub Pages. I named it #emph[selkie], after the shape-shifting seal from Scottish
+folklore: a small creature bobbing along on the open sea. You're
+talking to him when you're reading my blog.
 
-Not every garden is a backyard. Last week I rented another four-euro
-box and registered friendconf.club. We call ourselves FriendConf:
+Not every garden is a backyard. Selkie went well enough that last
+week I rented another four-euro box and registered friendconf.club.
+We call ourselves FriendConf:
 a handful of us who take turns giving each other talks. I stood up
-a scheduler for the next round, then opened the gate. Using Miren
-(the deploy tool I help build), any of us can claim a subdomain and
-plant what we want. Selkie is my backyard garden. Friendconf is our
+a scheduler for the next round, then opened the gate. Using Miren, any of us can claim a subdomain and plant what we want. Selkie is my backyard garden. Friendconf is our
 community plot. I'm excited to see what grows.
 
 Your software wants a place to live. Rent a little box, claim a name,
