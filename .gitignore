@@ -5,6 +5,7 @@ result
 # Build output
 *.pdf
 !drawings/source/*.pdf
+!article.pdf
 
 # LaTeX intermediates
 *.aux
