@@ -2,10 +2,18 @@
 .direnv/
 result
 
-# Typst output
+# Build output
 *.pdf
-!reference/*.pdf
+!drawings/source/*.pdf
+
+# LaTeX intermediates
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
 
 # Scratch
 tmp/
 .local/
+.claude/

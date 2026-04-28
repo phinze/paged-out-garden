@@ -1,0 +1,127 @@
+% Paged Out! Issue #9 — "You Should Have a Garden Server"
+% Based on the official Paged Out! LaTeX template (Oshogbo Two Column).
+
+\documentclass[twocolumn, 10pt]{article}
+
+\usepackage{geometry}
+\geometry{
+  a4paper,
+  total={6.85in, 9.92in},
+  left=0.71in,
+  top=0.63in,
+}
+\usepackage[utf8]{inputenc}
+\usepackage{graphicx}
+\usepackage{wrapfig}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{slate}{HTML}{1e293b}
+\usepackage[hidelinks]{hyperref}
+\usepackage[normalem]{ulem}
+\usepackage{tikz}
+\usepackage{eso-pic}
+\newcommand{\link}[2]{\href{#1}{\textcolor{slate}{\dotuline{#2}}}}
+
+% Preview-only: overlay strips cropped from a real Paged Out! issue so we
+% can see how the magazine's published header/footer chrome will land on
+% top of our content. Flip to \mockchromefalse before final submission.
+\newif\ifmockchrome
+\mockchrometrue
+\ifmockchrome
+  \AddToShipoutPictureBG{%
+    \AtPageUpperLeft{%
+      \raisebox{-\height}{\includegraphics[width=\paperwidth]{drawings/magazine-header.png}}%
+    }%
+    \AtPageLowerLeft{%
+      \includegraphics[width=\paperwidth]{drawings/magazine-footer.png}%
+    }%
+  }
+\fi
+
+\pagenumbering{gobble}
+
+\setlength{\columnsep}{6mm}
+\setlength{\parindent}{1em}
+
+% Drawn footer with link
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[C]{%
+  \begin{tikzpicture}
+    \node[inner sep=0, anchor=south west] (footerimg) at (0,0)
+      {\includegraphics[width=130mm]{drawings/footer.png}};
+    \node[inner sep=0, anchor=south west]
+      at ([xshift=61mm, yshift=0mm] footerimg.south west) {%
+      \href{http://inze.ph/pog}{%
+        \makebox[44mm][l]{\rule{0pt}{6mm}}%
+      }%
+    };
+  \end{tikzpicture}%
+}
+
+\begin{document}
+
+\twocolumn[\noindent\centerline{\includegraphics[width=130mm]{drawings/title.png}}\vspace{0.4em}]
+
+\noindent
+There's a lot that gets in the way of making something - sources of friction between the seed of an idea and a thing you put out into the world.
+It takes effort to build stuff!
+Self-doubt makes you unsure if it's worthwhile!
+Even if you get over those parts, another wave hits in between having a thing you've made and mustering the courage to show it to other people.
+
+I've noticed that second wave if uncertainty often crashes into the first.
+``Where would I even put it?'' drains the motivation to create before you've ever started.
+
+This is a dynamic that affects all forms of creative endeavor: writing, art, software, etc.
+Questions of publishing and distribution interact in complex and often negative ways with the creative process.
+The political economy of media forces art to reckon with power in order to be seen.
+And it seems there's usually an inverse relationship between reach and the amount of shit you have to swallow.
+Accept the limits of a basement show, or book a big venue and pay off Ticketmaster?
+No easy answers.
+
+Once upon a time, the internet promised to be a utopian solution for this conundrum.
+An egalitarian ethos was baked into the fabric of its design: every node on the network can be both a consumer and a publisher.
+There was an early era where this felt more true, when the web teemed with possibility.
+There were new websites to discover every day, weird blogs hiding around every corner, an \link{https://en.wikipedia.org/wiki/Netscape_Composer}{HTML editor was baked right into your web browser}.
+
+Then the power structures of the offline world began to flex into the online one.
+Consolidation started to happen, at first by giants who promised they were gentle.
+Nowadays we've seen enough to know better, and most of us acknowledge the fact that the majority of the internet is controlled by a handful of landlords.
+They make it so simple to publish, so long as you let them exploit your work for profit, and accept that they can change the rules at any time.
+
+\begin{wrapfigure}[8]{l}{2.25cm}
+  \vspace{-0.5em}
+  \includegraphics[width=2.6cm]{drawings/pot.png}
+\end{wrapfigure}
+And so the chilling effect is back.
+Why would I go through the effort to make something only to toss it into one of the corporate-controlled platforms?
+
+If we dig a little, the radical foundation of the internet is still down there, and we can carve out a spot to push back.
+
+A garden server is a space for you to put things.
+In practice, it's a Linux server with an internet connection, and a domain to point at it.
+It can be private for just you and your friends (e.g.\ via Tailscale) or public.
+When I say ``garden'' I mean it as an extension of the concept of ``houseplant programming'' coined by Ellie Goldstein and expounded upon by Hannah Robertson in her \link{https://hannahilea.com/blog/houseplant-programming/}{lovely post}.
+
+I had one for years before I knew what to call it: a small box in my basement on my tailnet, running a handful of personal apps that only I needed to reach.
+
+Recently I struck out onto the open internet with a four-euro Hetzner VM.
+Partly I wanted to exercise \link{https://miren.dev}{Miren}, the deployment system I work on.
+But mostly I wanted to host my blog somewhere I controlled, instead of leaning on the free-but-faceless landlord that is GitHub Pages.
+
+\begin{wrapfigure}[13]{r}{4.05cm}
+  \vspace{-0.5em}
+  \makebox[4.05cm][r]{\includegraphics[width=4.4cm]{drawings/planter.png}}
+\end{wrapfigure}
+Last week I rented another four-euro box, this one for a group of friends.
+We call ourselves FriendConf, a handful of us who take turns giving each other talks.
+I stood up friendconf.club and opened the gate.
+Now any of us can claim a subdomain and plant what we want.
+
+Your software wants a place to live.
+Stand up a little box, claim a name, plant something.
+Let's grow some software.
+
+\end{document}

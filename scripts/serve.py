@@ -54,6 +54,17 @@ class Handler(BaseHTTPRequestHandler):
             except FileNotFoundError:
                 m = "0"
             return self._send(200, m.encode(), "text/plain")
+        if self.path == "/article.pdf":
+            try:
+                m = str(os.path.getmtime(PDF_PATH))
+            except FileNotFoundError:
+                self.send_error(404)
+                return
+            self.send_response(302)
+            self.send_header("Location", "/article.pdf?v=" + m)
+            self.send_header("Cache-Control", "no-store, must-revalidate")
+            self.end_headers()
+            return
         if self.path.startswith("/article.pdf"):
             try:
                 with open(PDF_PATH, "rb") as f:

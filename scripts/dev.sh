@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Live-preview dev loop.
 #
-# Runs `typst watch` to auto-rebuild the PDF on save, plus a small
+# Runs `latexmk -pvc` to auto-rebuild the PDF on save, plus a small
 # Python server that serves an auto-reloading wrapper page. Open the
 # URL in a browser and the PDF refreshes automatically when you save.
 #
@@ -18,7 +18,7 @@ cleanup() {
 }
 trap cleanup EXIT INT TERM
 
-echo "watching article.typ..."
-typst watch article.typ &
+echo "watching article.tex..."
+latexmk -pdf -pvc -view=none -interaction=nonstopmode -halt-on-error article.tex &
 
 exec python3 scripts/serve.py "$port"
