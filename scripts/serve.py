@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 # Dev server: serves article.pdf with no-cache headers and an
-# auto-reloading wrapper page that polls for file changes.
+# auto-reloading wrapper page that polls for file changes. Any other
+# path is served as a regular file lookup against the repo root, so
+# you can hit e.g. /font-demo.pdf or /drawings/pot.png directly.
+import mimetypes
 import os
 import sys
+import urllib.parse
 from http.server import HTTPServer, BaseHTTPRequestHandler
+from pathlib import Path
 
+REPO_ROOT = Path(__file__).resolve().parent.parent
 PDF_PATH = "article.pdf"
 
 INDEX_HTML = """<!doctype html>
@@ -73,7 +79,26 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_error(404)
                 return
             return self._send(200, data, "application/pdf")
-        self.send_error(404)
+
+        # Generic file fallback: serve any file under the repo root by
+        # relative path. Strip query string, URL-decode, then resolve
+        # and confirm the target stays inside REPO_ROOT.
+        rel = urllib.parse.unquote(self.path.lstrip("/").split("?", 1)[0])
+        target = (REPO_ROOT / rel).resolve()
+        try:
+            target.relative_to(REPO_ROOT)
+        except ValueError:
+            self.send_error(403)
+            return
+        if not target.is_file():
+            self.send_error(404)
+            return
+        ctype, _ = mimetypes.guess_type(str(target))
+        if ctype is None:
+            ctype = "application/octet-stream"
+        with open(target, "rb") as f:
+            data = f.read()
+        return self._send(200, data, ctype)
 
     def log_message(self, fmt, *args):
         pass  # quiet

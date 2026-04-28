@@ -1,0 +1,55 @@
+% Font sampler. Each block is the article's first paragraph, set in a
+% different family. All are Paged Out!-license-clean (commercial use +
+% PDF embedding permitted).
+\documentclass[10pt]{article}
+
+\usepackage[a4paper, margin=18mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{ebgaramond}
+\usepackage{tgpagella}
+\usepackage{tgschola}
+\usepackage{tgtermes}
+
+% Each demoblock explicitly selects its own family. The first one
+% (cmr/cm-super) is the closest pdflatex equivalent to the article's
+% New Computer Modern body — visually a near-match.
+\renewcommand{\rmdefault}{cmr}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\pagenumbering{gobble}
+
+\newcommand{\demoText}{%
+There's a lot that gets in the way of making something -- sources of
+friction between the seed of an idea and a thing you put out into the
+world. It takes effort to build stuff! Self-doubt makes you unsure if
+it's worthwhile! Even if you get over those parts, another wave hits
+in between having a thing you've made and mustering the courage to
+show it to other people.%
+}
+
+\newcommand{\demoblock}[2]{%
+  \par\noindent\textsf{\small\textbf{#1}}\par
+  \vspace{0.35em}
+  \begingroup
+    \fontfamily{#2}\selectfont
+    \demoText
+  \par\endgroup
+  \vspace{1.2em}
+}
+
+\begin{document}
+
+\noindent\textsf{\small\textbf{Font sampler --- ``Garden Server'' first paragraph}}\par
+\vspace{0.2em}
+\noindent\textsf{\footnotesize All families below are GFL or OFL: commercial use + PDF embedding OK.}\par
+\vspace{1.5em}
+
+\demoblock{Computer Modern --- proxy for the current New Computer Modern body}{cmr}
+\demoblock{Latin Modern Roman --- CM successor, near-identical}{lmr}
+\demoblock{TeX Gyre Pagella --- Palatino-alike, warmer/handcrafted}{qpl}
+\demoblock{TeX Gyre Schola --- Century Schoolbook-alike, big x-height}{qcs}
+\demoblock{TeX Gyre Termes --- Times-alike, neutral/newspapery}{qtm}
+\demoblock{EB Garamond --- classic Garamond, elegant prose}{EBGaramond-LF}
+
+\end{document}
