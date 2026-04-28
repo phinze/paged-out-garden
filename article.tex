@@ -15,11 +15,11 @@
 \usepackage{tgschola}
 \usepackage{graphicx}
 \usepackage{xcolor}
-\definecolor{slate}{HTML}{1e293b}
+\definecolor{ink}{HTML}{2e1e75}
 \usepackage[hidelinks]{hyperref}
 \usepackage[normalem]{ulem}
 \usepackage{eso-pic}
-\newcommand{\link}[2]{\href{#1}{\textcolor{slate}{\dotuline{#2}}}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{ink}{\dotuline{#2}}}}
 
 % Preview-only: overlay strips cropped from a real Paged Out! issue so we
 % can see how the magazine's published header/footer chrome will land on
@@ -42,23 +42,24 @@
 
 \setlength{\columnsep}{6mm}
 \setlength{\parindent}{1em}
+\setlength{\parskip}{3pt plus 2pt minus 1pt}
 
 \begin{document}
 
 \twocolumn[\noindent\centerline{\includegraphics[width=130mm]{drawings/title.png}}\vspace{0.4em}]
 
 \noindent
-There's a lot that gets in the way of making something - sources of friction between the seed of an idea and a thing you put out into the world.
+{\large\textsc{There's a lot that gets in the way}} of making something - friction between the seed of an idea and a thing you put out into the world.
 It takes effort to build stuff!
-Self-doubt makes you unsure if it's worthwhile!
-Even if you get over those parts, another wave hits in between having a thing you've made and mustering the courage to show it to other people.
+Self-doubt keeps asking why you're bothering!
+Even if you get over those parts, another wave hits between making a thing and mustering the courage to show it to other people.
 
-I've noticed that second wave if uncertainty often crashes into the first.
+I've noticed that second wave of uncertainty often crashes into the first.
 ``Where would I even put it?'' drains the motivation to create before you've ever started.
 
-This is a dynamic that affects all forms of creative endeavor: writing, art, software, etc.
-Questions of publishing and distribution interact in complex and often negative ways with the creative process.
-The political economy of media forces art to reckon with power in order to be seen.
+This is a dynamic that affects all forms of creative endeavor: writing, art, software, music.
+Publishing and distribution have a way of warping the creative process, and often not in a good way.
+The political economy of media forces art to reckon with power to be seen.
 And it seems there's usually an inverse relationship between reach and the amount of shit you have to swallow.
 Accept the limits of a basement show, or book a big venue and pay off Ticketmaster?
 No easy answers.
@@ -67,29 +68,29 @@ No easy answers.
 \includegraphics[width=1.75cm]{drawings/pot.png}
 \end{center}
 
-Once upon a time, the internet promised to be a utopian solution for this conundrum.
-An egalitarian ethos was baked into the fabric of its design: every node on the network can be both a consumer and a publisher.
+{\large\textsc{Once upon a time}}, the internet promised to be a utopian solution for this conundrum.
+An egalitarian ethos was wired into its design: every node on the network can be both a consumer and a publisher.
 There was an early era where this felt more true, when the web teemed with possibility.
 There were new websites to discover every day, weird blogs hiding around every corner, an \link{https://en.wikipedia.org/wiki/Netscape_Composer}{HTML editor was baked right into your web browser}.
 
 Then the power structures of the offline world began to flex into the online one.
-Consolidation started to happen, at first by giants who promised they were gentle.
-Nowadays we've seen enough to know better, and most of us acknowledge the fact that the majority of the internet is controlled by a handful of landlords.
+Consolidation set in, led at first by giants who promised they were gentle.
+Nowadays we've seen enough to know better, and most of us know the majority of the internet is controlled by a handful of landlords.
 They make it so simple to publish, so long as you let them exploit your work for profit, and accept that they can change the rules at any time.
 
 And so the chilling effect is back.
-Why would I go through the effort to make something only to toss it into one of the corporate-controlled platforms?
+``Why would I make something only to toss it into a feed someone else owns?''
 
-If we dig a little, the radical foundation of the internet is still down there, and we can carve out a spot to push back.
-
-A garden server is a space for you to put things.
-In practice, it's a Linux server with an internet connection, and a domain to point at it.
-It can be private for just you and your friends (e.g.\ via Tailscale) or public.
-When I say ``garden'' I mean it as an extension of the concept of ``houseplant programming'' coined by Ellie Goldstein and expounded upon by Hannah Robertson in her \link{https://hannahilea.com/blog/houseplant-programming/}{lovely post}.
+If we dig a little, the radical foundation of the internet is still down there, and we can plant something there.
 
 \begin{center}
 \includegraphics[width=2.5cm]{drawings/planter.png}
 \end{center}
+
+{\large\textsc{A garden server is a space}} for you to put things.
+In practice, it's a Linux server with an internet connection, and a domain to point at it.
+It can be private for just you and your friends (e.g.\ via Tailscale) or public.
+When I say ``garden'' I mean it as an extension of ``houseplant programming'' coined by Ellie Goldstein and expounded upon by Hannah Robertson in her \link{https://hannahilea.com/blog/houseplant-programming/}{lovely post}.
 
 I had one for years before I knew what to call it: a small box in my basement on my tailnet, running a handful of personal apps that only I needed to reach.
 
