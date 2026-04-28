@@ -90,6 +90,13 @@ class Handler(BaseHTTPRequestHandler):
         except ValueError:
             self.send_error(403)
             return
+        if target.is_dir():
+            if not self.path.split("?", 1)[0].endswith("/"):
+                self.send_response(301)
+                self.send_header("Location", self.path + "/")
+                self.end_headers()
+                return
+            return self._send(200, self._index(target).encode(), "text/html; charset=utf-8")
         if not target.is_file():
             self.send_error(404)
             return
@@ -99,6 +106,23 @@ class Handler(BaseHTTPRequestHandler):
         with open(target, "rb") as f:
             data = f.read()
         return self._send(200, data, ctype)
+
+    def _index(self, target: Path) -> str:
+        rel = target.relative_to(REPO_ROOT)
+        prefix = "/" if str(rel) == "." else "/" + str(rel) + "/"
+        entries = sorted(target.iterdir(), key=lambda p: (p.is_file(), p.name))
+        rows = []
+        if target != REPO_ROOT:
+            rows.append('<li><a href="../">../</a></li>')
+        for p in entries:
+            name = p.name + ("/" if p.is_dir() else "")
+            rows.append(f'<li><a href="{urllib.parse.quote(p.name)}{"/" if p.is_dir() else ""}">{name}</a></li>')
+        return (
+            f"<!doctype html><html><head><title>{prefix}</title>"
+            "<style>body{font-family:system-ui,sans-serif;margin:2em}"
+            "li{margin:.2em 0}a{text-decoration:none}</style></head>"
+            f"<body><h2>{prefix}</h2><ul>{''.join(rows)}</ul></body></html>"
+        )
 
     def log_message(self, fmt, *args):
         pass  # quiet

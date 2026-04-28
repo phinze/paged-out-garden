@@ -15,6 +15,5 @@ cd "$(dirname "$0")/.."
 scripts/process-scan.sh --threshold 75% --crop 803x922+536+32     --trim drawings/source/pot-planter.pdf drawings/pot.png
 scripts/process-scan.sh --threshold 65% --crop 1600x1921+678+2226 --trim drawings/source/pot-planter.pdf drawings/planter.png
 scripts/process-scan.sh --threshold 75%                            --trim drawings/source/header.pdf      drawings/title.png
-
-# footer.png is the original ink scan, untouched (link box is overlaid in
-# article.tex via TikZ so the URL stays clickable). Skip in regen.
+scripts/process-scan.sh --threshold 65% --crop 2550x800+0+0        --despeckle 400 --trim drawings/source/signoff.pdf  drawings/lastline.png
+scripts/process-scan.sh --threshold 65% --crop 2550x1270+0+1280    --despeckle 600 --trim drawings/source/signoff.pdf  drawings/signoff.png

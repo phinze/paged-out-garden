@@ -10,6 +10,9 @@
 #                     lower if paper grain leaks through)
 #   --crop WxH+X+Y    crop region in pixels (applied after rasterizing)
 #   --density DPI     PDF rasterization DPI (default 300)
+#   --despeckle N     drop connected-component blobs smaller than N pixels
+#                     after thresholding. Use to kill dot-grid paper artifacts
+#                     while preserving longer ink strokes (try 400 for dots).
 #   --trim            auto-trim to ink bbox (smart: kills hairline artifacts via
 #                     a morphological close before trimming, then pads back out)
 #   --pad N           pixels of padding around content when trimming (default 30)
@@ -34,6 +37,7 @@ density="300"
 crop=""
 trim=""
 pad="30"
+despeckle=""
 
 while [[ "${1:-}" == --* ]]; do
   case "$1" in
@@ -42,10 +46,11 @@ while [[ "${1:-}" == --* ]]; do
     --threshold) threshold="$2"; shift 2 ;;
     --crop)      crop="$2"; shift 2 ;;
     --density)   density="$2"; shift 2 ;;
+    --despeckle) despeckle="$2"; shift 2 ;;
     --trim)      trim="1"; shift ;;
     --pad)       pad="$2"; shift 2 ;;
     --help|-h)
-      sed -n '2,27p' "$0" | sed 's/^# \{0,1\}//'
+      sed -n '2,30p' "$0" | sed 's/^# \{0,1\}//'
       exit 0 ;;
     *) echo "unknown flag: $1" >&2; exit 2 ;;
   esac
@@ -65,6 +70,21 @@ cmd+=("$input")
 cmd+=(
   -colorspace Gray
   -threshold "$threshold"
+)
+
+if [[ -n "$despeckle" ]]; then
+  # Connected-components with mean-color paints each kept blob by its mean
+  # luminance and drops blobs smaller than the area threshold. The re-threshold
+  # snaps the result back to clean black/white before recoloring.
+  cmd+=(
+    -define "connected-components:area-threshold=$despeckle"
+    -define "connected-components:mean-color=true"
+    -connected-components 8
+    -threshold 50%
+  )
+fi
+
+cmd+=(
   -colorspace sRGB -type TrueColor
   -fuzz 50% -fill "$ink" -opaque black
 )
@@ -85,4 +105,4 @@ fi
 cmd+=("$output")
 
 "${cmd[@]}"
-echo "wrote $output (threshold $threshold, ink $ink, bg $bg${crop:+, crop $crop})"
+echo "wrote $output (threshold $threshold, ink $ink, bg $bg${crop:+, crop $crop}${despeckle:+, despeckle $despeckle})"
