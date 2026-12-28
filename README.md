@@ -1,3 +1,5 @@
+> **This repo has moved to [Tangled](https://tangled.org/phinze.com/paged-out-garden).** This copy is archived and no longer updated.
+
 # Go Get a Garden Server
 
 A one-page article for [Paged Out! #9](https://pagedout.institute/), making the
